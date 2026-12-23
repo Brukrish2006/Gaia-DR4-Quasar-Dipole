@@ -9,6 +9,10 @@ Pre-registered in PREREG_week7.md (tag prereg-week7). Secrest et al. (2021) CatW
 | C2 CatWISE minus DR4 not-in-Quaia matches | 1,294,957 | 16.70 +- 2.61 | 236, 32 | 26 | 14.97 +- 2.50 | +2.08 |
 | C2 CatWISE minus DR4 CRF galaxy-candidate matches | 1,305,444 | 15.63 +- 2.53 | 238, 28 | 29 | 13.73 +- 2.36 | +1.90 |
 | C2 matched subgroup only (CatWISE & DR4 not-in-Quaia) | 14,256 | 148.86 +- 23.66 | 327, -66 | 124 | -83.81 +- 30.47 | -11.63 |
+| C4 CatWISE minus Gaia galaxy candidates p>0.5 | 1,297,706 | 15.11 +- 2.53 | 236, 27 | 30 | 13.08 +- 2.39 | +1.81 |
+| C4 matched subgroup only (p>0.5) | 11,507 | 126.19 +- 31.87 | 287, 32 | 24 | 115.48 +- 25.16 | +16.02 |
+| C4 CatWISE minus Gaia galaxy candidates p>0.9 | 1,301,838 | 15.34 +- 2.52 | 237, 28 | 30 | 13.35 +- 2.38 | +1.85 |
+| C4 matched subgroup only (p>0.9) | 7,375 | 139.48 +- 37.31 | 296, 28 | 32 | 118.61 +- 29.03 | +16.45 |
 
 C0: angle to the Secrest et al. (2021) direction 0.8 deg; reproduction **PASS**.
 
@@ -66,7 +70,14 @@ C0: angle to the Secrest et al. (2021) direction 0.8 deg; reproduction **PASS**.
 ## C4 Gaia DR4 galaxy candidates
 
 ```
-{}
+{
+ "p>0.5: matched": 11911,
+ "p>0.5: share": 0.008788122937805086,
+ "p>0.5: median z_ugc of galaxy candidates": 0.10900541799999999,
+ "p>0.9: matched": 7627,
+ "p>0.9: share": 0.005627320430412174,
+ "p>0.9: median z_ugc of galaxy candidates": 0.100502655
+}
 ```
 
 ## Sensitivity (exploratory): inject a fraction f of the DR4 galaxy-like group into CatWISE
@@ -83,4 +94,4 @@ C0: angle to the Secrest et al. (2021) direction 0.8 deg; reproduction **PASS**.
 
 **local-galaxy leakage does NOT explain the CatWISE excess**
 
-Shifts of the CMB component after removals (10^-3): C2 CatWISE minus DR4 not-in-Quaia matches: +1.11, C2 CatWISE minus DR4 CRF galaxy-candidate matches: -0.13
+Shifts of the CMB component after removals (10^-3): C2 CatWISE minus DR4 not-in-Quaia matches: +1.11, C2 CatWISE minus DR4 CRF galaxy-candidate matches: -0.13, C4 CatWISE minus Gaia galaxy candidates p>0.5: -0.78, C4 CatWISE minus Gaia galaxy candidates p>0.9: -0.51
