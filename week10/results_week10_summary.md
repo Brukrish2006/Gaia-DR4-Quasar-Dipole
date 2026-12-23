@@ -35,3 +35,21 @@ Numbers in 10^-3 unless stated.
 - The week-9 statements "J1 p = 0.00096" and "R2b weakly favoured" depended on RACS-mid1 and are withdrawn.
 - RACS-low and NVSS agree in flux scale to 14.7e-3 (ratio dipole; +5.0 +- 3.5 along the CMB direction). A ~1% flux-scale
   dipole in a radio survey makes a ~1e-2 count dipole, so the radio part of the excess is only as good as that agreement.
+
+## After an independent critical read (post hoc P8, w10_10_posthoc_referee.py)
+
+- All three flux-ratio dipoles are significant as 3-vectors, including RACS-low/NVSS (14.7e-3, chi2 = 66 for 3 dof).
+  So NVSS and RACS-low differ by a real 1.5% flux-scale dipole, mostly away from the CMB direction. Ratios only see
+  differences; a pattern shared by NVSS and RACS-low would be invisible.
+- Ratio closure residual 24e-3, p = 0.07 (each ratio on its own overlap). Full-vector check for RACS-mid1 - NVSS on
+  identical sky: predicted 44e-3 towards (156, 44), measured 22e-3 towards (202, 40), chi2 = 3.6 (3 dof). The
+  CMB-direction agreement is the tighter test. The 15 mJy, no-isolation variant gives the same ratio dipoles.
+- Four-survey joint fit: J1 p = 0.0081, Hartlap-corrected 0.013 (2.5 sigma); with the Gaia template 0.0046 (2.8 sigma).
+  Leave one out: 1.9 sigma without NVSS, 2.4 without CatWISE, 2.6 without LoTSS or Gaia.
+- If every survey needed Gaia's kappa = 1.70, J1 would be chi2 ~ 6 for 6 dof (p ~ 0.4). Errors for radio and CatWISE
+  are not mock-calibrated.
+- DESI redshift dipole (Wu & Xia 2026) as a vector, covariance approximated from the published amplitude error and
+  68% radius: 2.3-2.7 sigma from the four-survey K-scaled velocity (969 km/s towards (227, 24)); 1.8-3.2 sigma from the
+  CMB velocity. It does not separate R2a from R2b. (Amplitude alone: 3.1 sigma against R2a, 0.2 sigma against R2b.)
+- Revised reading: R1 disfavoured (aberration, 3.0 sigma); R2a and R2b not distinguished; R3 not the main cause;
+  calibration dipoles near 1% not excluded for the remaining 2.5 sigma.
