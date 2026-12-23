@@ -21,7 +21,8 @@ Cv = jk_cov(arr, KAPPA)
 hart = (len(REGS) - 12 - 2) / (len(REGS) - 1)
 W = hart * np.linalg.inv(Cv)
 out = {}
-for lab, cmap in [("SDSS response", dict(CF)), ("DESI response", {round(float(k), 6): v["c_desi"] for k, v in C.items()})]:
+CF0 = dict(CF)
+for lab, cmap in [("SDSS response", CF0), ("DESI response", {min(CF0.keys(), key=lambda e0: abs(e0 - float(k))): v["c_desi"] for k, v in C.items()})]:
     CF.clear()
     CF.update({round(z, 6): c for z, c in cmap.items()})
     kt = kin_terms(e, True)

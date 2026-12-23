@@ -20,3 +20,11 @@ R2b prediction: the CMB velocity, 369.8 km/s towards (264.0, 48.3). R2a predicti
 | 1.451 | 0.905 | 0.909 | 9,210 |
 | 1.988 | 0.846 | 0.846 | 5,913 |
 
+
+
+## C2: slice fit with the DESI-based response (pre-registered)
+
+| response | K_b | chi2 S0 | chi2 Sa | chi2 Sb | chi2(Sb) - chi2(Sa) |
+|---|---|---|---|---|---|
+| SDSS response | +8.58, +6.00, +3.44, +1.53 | 3.6 | 2.8 | 1.8 | -1.0 |
+| DESI response | +8.75, +5.81, +3.47, +1.53 | 3.6 | 2.8 | 1.8 | -1.0 |
