@@ -14,7 +14,7 @@ lopsided than our motion through the CMB predicts?
 ## Sample and sky cells
 
 - Gaia DR4 `qso_candidates` with `gaia_crf_source = true`, G < 20.0.
-- HEALPix NSIDE 64, galactic coordinates.
+- HEALPix NSIDE 64 (galactic coordinates in the original text; equatorial cells per amendment 1).
 - Masks: |b| > 10, 20, 30, 40 deg; LMC disc centred (l, b) = (279.5, -36.5), radius 10 deg;
   SMC disc (302.8, -44.3), radius 3 deg. Cells where any template is undefined are dropped.
 
@@ -75,3 +75,21 @@ They are unblinded only after gates G1-G3 of the plan pass.
 ## Not in this step
 
 The colour (DSC) and variability (Vari-AGN) channels: week 3. Purity checks: week 4.
+
+## Amendment 1 (23 December 2026, still before any real cleaned DR4 fit)
+
+Cell frame changed from galactic to EQUATORIAL HEALPix cells (NSIDE 64, RING).
+
+Why: a test on fake skies (known dust, star and scan effects plus a hidden dipole of
+8e-3) showed that converting Quaia's maps, which are stored in equatorial cells, to
+galactic cells shifts each value by about one cell. That blurs the dust map, the fit
+under-corrects, and a false dipole of about 0.1 is left (cleaned D 92-133e-3 against a
+true 8e-3), while Quaia's own correction recovered the truth. Working in equatorial cells
+uses every map exactly as stored. Counts are binned from RA/Dec, the DR4 scan maps are
+built in the same cells, masks use each cell's galactic latitude, and every fitted dipole
+is rotated to galactic coordinates before it is reported. On the rebuilt fake sky, V1
+passes (template fit 7.1, selection-function weighted 7.2, truth 8) and the cleaned DR4
+dipole is 12.2 +- 3.6e-3 at |b| > 40 (truth 8).
+
+Nothing else changes: same sample, masks, templates, model, primary number, checks and
+reading rule.
