@@ -42,9 +42,9 @@ def run(adql_fn, lo, hi, depth=0):
 
 
 def dens_q(lo, hi):
-    return (f"SELECT source_id / {LV4} AS hpx, COUNT(*) AS n FROM gaiadr4.galaxy_candidates "
+    return (f"SELECT gaia_healpix_index(4, source_id) AS hpx, COUNT(*) AS n FROM gaiadr4.galaxy_candidates "
             f"WHERE source_id >= {lo} AND source_id < {hi} AND classprob_dsc_combmod_galaxy > {PROB} "
-            f"GROUP BY source_id / {LV4}")
+            f"GROUP BY hpx")
 
 
 def overlap_q(lo, hi):
