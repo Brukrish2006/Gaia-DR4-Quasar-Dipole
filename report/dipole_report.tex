@@ -1,0 +1,344 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage[round,authoryear]{natbib}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parskip}{3pt}
+\renewcommand{\arraystretch}{1.12}
+
+\newcommand{\e}[1]{\times10^{-#1}}
+\newcommand{\Dkin}{D_{\rm kin}}
+\newcommand{\kms}{\,km\,s$^{-1}$}
+
+\title{\textbf{The cosmic dipole in \textit{Gaia}~DR4 quasars and five other surveys:\\[2pt]
+a blinded number-count test limited by survey calibration}}
+\author{Harsha Adhikary\\[2pt]
+\small B.S. (Physics), Indian Institute of Science, Bengaluru, India}
+\date{\small Project report, 24 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Our motion relative to the cosmic microwave background (CMB) should make distant sources slightly more numerous in the direction we travel. Infrared and radio surveys find this number-count dipole two to four times larger than our motion predicts, which would challenge the standard cosmological model. We measure it with \textit{Gaia}~DR4, using 734,538 Gaia-CRF4 quasars with $G<20$ that the Quaia catalogue also contains, with the direction blinded and every analysis choice pre-registered. At $|b|>40^\circ$ the dipole is $(12.1\pm6.5)\e{3}$, and its component along the CMB direction is $1.7\pm1.7$ times the motion-only value: too uncertain to separate motion from a twofold excess. The full DR4 quasar-candidate list is contaminated by 82,191 galaxy-like sources that trace nearby structure. We use them to build a local-structure test, which finds no leakage in CatWISE quasars but a 5--6$\sigma$ link in NVSS, RACS-low and RACS-mid radio sources. We then compare surveys on identical sky. RACS-mid's outsized dipole comes from the varying resolution of its native catalogue, and pairs of surveys disagree in count dipole by about $1.4\e{2}$ per component, as much as the claimed excess. A joint fit of NVSS, RACS-low, LoTSS-DR2, CatWISE and Gaia~DR4 with mock-calibrated errors alone finds a $3.1\sigma$ excess. With the measured survey-to-survey scatter included, as pre-registered, it finds none ($p=0.80$). The counts are consistent with an isotropic universe plus our motion, and the test is now limited by survey calibration rather than by statistics.
+\end{abstract}
+
+\section{Introduction}
+
+An observer moving at speed $v$ relative to the rest frame of distant sources sees more of them ahead than behind, because of aberration and the Doppler boosting of their fluxes. For a flux-limited sample with integral counts $N(>S)\propto S^{-x}$ and spectra $S\propto\nu^{-\alpha}$, the expected dipole is \citep{ellis1984}
+\begin{equation}
+\Dkin = \left[\,2 + x(1+\alpha)\,\right]\beta \equiv K\beta, \qquad \beta = v/c .
+\label{eq:dkin}
+\end{equation}
+If the CMB dipole is entirely due to our motion, $v=369.82\pm0.11$\kms{} towards Galactic $(l,b)=(264.0^\circ,48.3^\circ)$ \citep{planck2020}, so $\beta=1.234\e{3}$ and $\Dkin$ is typically $4$--$7\e{3}$.
+
+Several measurements disagree with this. CatWISE infrared quasars give about twice the expected amplitude, rejecting the motion-only value at $4.9\sigma$ \citep{secrest2021,secrest2022}. Radio surveys give three to four times it \citep{wagenveld2025}, and NVSS, RACS-low and LoTSS-DR2 together exceed it by $5.4\sigma$ \citep{bohme2025}. Quaia, built from \textit{Gaia}~DR3 and unWISE, is consistent with the CMB value once contaminated regions are masked \citep{mittal2024}. \citet{secrest2025} review the case that the mismatch is a real anomaly.
+
+Two questions decide what the mismatch means. Is there an error that the surveys share, or errors specific to each? And if the excess is real, which physical reading fits all surveys at once? \textit{Gaia}~DR4 \citep{debruijne2026} offers a new instrument with a selection unlike WISE's or any radio telescope's. This report describes a blinded, pre-registered measurement with DR4, a test for leakage of nearby structure into other surveys, and a comparison of surveys on identical sky that measures how much their count dipoles disagree. The code, pre-registrations and results are public (see Data and code availability).
+
+\section{Data}
+\label{sec:datasets}
+
+\textbf{\textit{Gaia}~DR4.} We queried all DR4 \texttt{qso\_candidates} with $G<20.5$ joined to \texttt{gaia\_source} (2.61 million rows) from the \textit{Gaia} archive. The clean sample keeps Gaia-CRF4 sources with $G<20$ that have a Quaia counterpart \citep{storeyfisher2024} within $0.5''$: 734,538 sources. Spectra from the SDSS DR16Q superset \citep{lyke2020} give a quasar purity of 99.5\%. Quaia itself ($G<20$, 755,850 sources) serves as a comparison sample, and DR4 galaxy candidates with classifier probability above 0.9 provide a map of nearby large-scale structure.
+
+\textbf{Other surveys.} We use the CatWISE2020 AGN samples of \citet{secrest2021,secrest2022} \citep{marocco2021}, NVSS \citep{condon1998}, RACS-low \citep{hale2021}, RACS-mid at 1367.5\,MHz \citep{duchesne2023a,duchesne2023b} in three versions (the native catalogue with and without per-observation brightness scaling, and a catalogue made from images convolved to a common $25''$ resolution), RACS-high at 1655.5\,MHz \citep{duchesne2025} and LoTSS-DR2 at 144\,MHz \citep{shimwell2022}. Radio samples use 15--1000\,mJy (5--1000\,mJy for LoTSS-DR2). The DESI DR1 quasar clustering catalogues \citep{desi2026} are used for a redshift dipole and to check Quaia's redshifts.
+
+\section{Method}
+
+\textbf{Count maps and fit.} Counts go into equatorial HEALPix cells, at $N_{\rm side}=64$ for the \textit{Gaia} measurement and 16 for cross-survey work. Masks remove $|b|<40^\circ$ (primary) or $|b|<30^\circ$, and discs of $10^\circ$ and $3^\circ$ on the Magellanic Clouds. Each cell's expected count is
+\begin{equation}
+\lambda_i = \exp\!\left(a + \mathbf{X}_i\cdot\mathbf{c}\right)\left(1 + \mathbf{d}\cdot\hat{\mathbf{n}}_i\right),
+\end{equation}
+fitted by Poisson likelihood. $\mathbf{X}$ holds cleaning templates (for DR4: dust, stellar density and \textit{Gaia} scan coverage), each entered as a cubic B-spline with four knots plus pairwise products. This level of cleaning was chosen in advance by null and injection tests on fake skies.
+
+\textbf{Expected motion dipole.} For each sample we measure $x$ at the flux or magnitude limit and adopt its spectral index. For the clean DR4 sample $x=1.44$ and $\alpha=1$, so $K=4.88$ and $\Dkin=6.0\e{3}$. We report $R$, the dipole component along the CMB direction divided by $\Dkin$: $R=1$ means motion only.
+
+\textbf{Errors.} Errors come from a delete-one jackknife over $N_{\rm side}=4$ regions (108 regions at $|b|>30^\circ$), with the \citet{hartlap2007} factor where a covariance is inverted. Jackknife errors are checked against lognormal mock skies built with each map's own residual angular power and its measured overdispersion. For each survey the spread of the pulls, $\kappa$, is 1.11 (NVSS), 0.94 (RACS-low), 0.96 (LoTSS-DR2), 0.98 (CatWISE), 1.11 (\textit{Gaia}~DR4) and 1.13 (RACS-high), with 68\% coverage of 66--72\%. The joint fits scale each survey's errors by its $\kappa$. An earlier set of \textit{Gaia} mocks gave $\kappa=1.70$, which we apply to the single-survey \textit{Gaia} and Quaia errors of Section~\ref{sec:gaia}; it is conservative.
+
+\textbf{Blinding and pre-registration.} Until the validity gates passed, every fitted DR4 direction was rotated by a secret random matrix; amplitudes stayed visible. Before each analysis stage, its tests, cuts and decision rules were written down and committed with a git tag. Steps added after seeing results are called post hoc below.
+
+\textbf{Local-structure test.} Nearby galaxies cluster strongly and could add a dipole to any survey that contains them. For each survey we correlate its cleaned residual map with the DR4 galaxy map, and build the null distribution from 200 rotations of the galaxy map about the Galactic pole. We also add the galaxy map to each survey's fit as a template.
+
+\textbf{Same-sky comparisons.} Two surveys measured on the same cells see the same sky, so the kinematic and cosmological parts of their dipoles agree up to the known factor $K$. After removing $K\beta$ along the CMB direction, any difference between their count dipoles is instrumental. We measure these differences as 3-vectors with a jackknife on the difference map, and model each survey's instrumental dipole $\mathbf{s}_i$ as Gaussian with width $\sigma$ per component, one $\sigma$ for radio surveys and one for CatWISE and \textit{Gaia}. A profile likelihood over the pairs gives $\sigma$.
+
+\textbf{Joint fit.} The dipole vectors of several surveys are fitted together as
+\begin{equation}
+\mathbf{d}_i = K_i\left(\beta\,\hat{\mathbf{n}}_{\rm CMB} + \Delta\mathbf{v}/c\right) + \mathbf{r} + \mathbf{s}_i ,
+\label{eq:joint}
+\end{equation}
+by generalised least squares with the joint jackknife covariance, in which the same sky region is removed from every map. A shared K-scaled velocity excess $\Delta\mathbf{v}$ describes faster motion than the CMB implies, and a shared additive dipole $\mathbf{r}$ describes an intrinsic dipole in the matter distribution. The pre-registered primary set is NVSS, RACS-low, LoTSS-DR2, CatWISE and \textit{Gaia}~DR4, with $\mathbf{s}_i$ given the 84th-percentile width of $\sigma$.
+
+\section{Results}
+
+\subsection{The \textit{Gaia} DR4 dipole}
+\label{sec:gaia}
+
+The unblinded clean-sample dipole points $34^\circ$ from the CMB direction, with an amplitude between one and three times the motion-only value (Table~\ref{tab:dipoles}). A random direction falls this close 8.4\% of the time. The 68\% and 95\% error circles have radii of $62^\circ$ and $86^\circ$, and both $\Dkin$ and $2\Dkin$ lie within $1\sigma$ of the CMB component, so DR4 alone cannot separate $R=1$ from $R=2$. None of 52 pre-registered variants (ecliptic templates and masks, free quadrupole and octupole, masks from $|b|>20^\circ$ to $50^\circ$, swapped scan templates, a gradient-boosted selection model, stellar vetoes by parallax, proper motion and RUWE, magnitude and colour halves) moved the result beyond its errors. At $|b|>40^\circ$, $R$ stays between 1.2 and 2.7.
+
+\begin{table}[t]
+\centering\small
+\caption{Dipoles of single samples. Errors for \textit{Gaia} and Quaia are jackknife $\times1.70$; CatWISE errors are jackknife only. \textit{Gaia}~DR4 clean and Quaia share most sources. The error on $D$ and on the CMB component are projections of an anisotropic covariance, so the second can exceed the first.}
+\label{tab:dipoles}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcrccr@{\,$\pm$\,}lr@{\,$\pm$\,}l}
+\toprule
+Sample & Cut & $N$ & $D$ ($10^{-3}$) & $(l,b)$ & \multicolumn{2}{c}{CMB comp.\ ($10^{-3}$)} & \multicolumn{2}{c}{$R$} \\
+\midrule
+\textit{Gaia}~DR4 clean (primary) & $|b|>40^\circ$ & 383,121 & $12.1\pm6.5$ & $(209^\circ,69^\circ)$ & 10.1 & 10.0 & 1.7 & 1.7 \\
+\textit{Gaia}~DR4 clean & $|b|>30^\circ$ & 511,054 & $18.1\pm8.2$ & $(307^\circ,37^\circ)$ & 15.2 & 6.8 & 2.5 & 1.1 \\
+Quaia $G<20$ & $|b|>40^\circ$ & 392,506 & $12.8\pm9.5$ & $(204^\circ,43^\circ)$ & 9.6 & 8.4 & 1.6 & 1.4 \\
+Quaia $G<20$ & $|b|>30^\circ$ & 523,609 & $14.7\pm6.7$ & $(291^\circ,41^\circ)$ & 13.8 & 5.9 & 2.3 & 1.0 \\
+CatWISE (our reproduction) & $|b|>30^\circ$ & 1,309,213 & $15.7\pm2.5$ & $(239^\circ,28^\circ)$ & 13.9 & 2.4 & 1.9 & 0.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{A galaxy-like contaminant in DR4's quasar list}
+
+Without the Quaia match, DR4's CRF sample has $D=30\e{3}$, five times $\Dkin$. The excess comes from 82,191 CRF sources ($G<20$, $|b|>30^\circ$) that Quaia does not contain. Of these, 39\% are classified as galaxies by \textit{Gaia}'s DSC, 44\% have RUWE\,$>1.4$, and 53\% have a \textit{Gaia} galaxy redshift (median $z=0.094$). Their residual map follows the DR4 galaxy map with correlation $r=0.399$, 9.8 standard deviations above the rotation null, and their dipole is $(156\pm63)\e{3}$, $92^\circ$ from the CMB direction. Anyone using the full DR4 candidate list for cosmology needs to remove this group. It also gives the local-structure test a positive control.
+
+\subsection{Local structure in other surveys}
+
+Table~\ref{tab:local} gives the test's results. CatWISE shows no correlation. Injecting a fraction of DR4 galaxy-like sources into CatWISE shows the test's reach: 2\% gives 2.6 and 5\% gives 5.8 null standard deviations (Figure~\ref{fig:surveys}b), and even 10\% would shift CatWISE's CMB component by only $1.3\e{3}$, a fifth of its excess. Leakage of nearby galaxies therefore does not explain the CatWISE excess.
+
+The three ASKAP and VLA radio samples do correlate, above 5 standard deviations each. With the galaxy map as a template, NVSS's CMB component falls from $(10.2\pm4.5)$ to $(6.7\pm4.0)\e{3}$ ($R$ from 2.5 to 1.7) and RACS-low's from $(17.9\pm6.0)$ to $(15.2\pm5.7)\e{3}$ ($R$ from 4.3 to 3.7). Local structure thus accounts for about 60\% of NVSS's excess but only about 20\% of RACS-low's. Removing radio sources that lie within a few arcseconds of a DR4 galaxy gives the same picture. Linear $\Lambda$CDM clustering adds only $0.2$--$4\e{3}$ per component, depending on the sample.
+
+\begin{table}[t]
+\centering\small
+\caption{Correlation of each survey's residual map with the DR4 galaxy map, in standard deviations of the rotation null. LoTSS-DR2 keeps only 311 cells at $|b|>30^\circ$.}
+\label{tab:local}
+\begin{tabular}{lcc}
+\toprule
+Sample & Correlation & Null std.\ devs \\
+\midrule
+CatWISE \citep{secrest2021}, $W1<16.4$ & $+0.004$ & $+0.2$ \\
+CatWISE \citep{secrest2022}, $W1<16.5$ & $+0.006$ & $+0.4$ \\
+NVSS, $S\ge15$\,mJy & $+0.141$ & $+5.1$ \\
+RACS-low, 15--1000\,mJy & $+0.165$ & $+5.8$ \\
+RACS-mid (no brightness scaling), 15--1000\,mJy & $+0.146$ & $+5.3$ \\
+LoTSS-DR2, 5--1000\,mJy & $+0.185$ & $+2.0$ \\
+\textit{Gaia}~DR4 clean (control) & $-0.014$ & $-0.3$ \\
+DR4 galaxy-like group (positive control) & $+0.399$ & $+9.8$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig1_surveys.png}
+\caption{(a) Dipole component along the CMB direction divided by the motion-only expectation, for \textit{Gaia}~DR4 clean and Quaia (blue), CatWISE (green) and radio samples (red), with jackknife errors and no calibration allowance. W25 marks values computed from \citet{wagenveld2025}; the NVSS and RACS-low rows from this work are shown before and after adding the DR4 galaxy map as a template. (b) Correlation with the DR4 galaxy map: CatWISE with injected galaxy-like sources (green), the observed radio values (red) and the $2\sigma$ rotation null (grey). (c) Redshift slices of the CMB component, against the motion-only expectation with and without the bin-edge term.}
+\label{fig:surveys}
+\end{figure}
+
+\subsection{Redshift slices}
+
+Splitting Quaia and DR4 into four redshift bins does not decide between readings, because every bin's error on $R$ exceeds 1. The Doppler shift moves sources across bin edges, which adds a term $E_b$ to each bin's $K$ \citep{vonhausegger2024}; it is $+4.2$ and $-4.3$ in the end bins. Matching 188,367 Quaia quasars to SDSS spectra shows that Quaia's redshifts respond to a shift by factors 1.00, 0.91 and 0.85 at the inner bin edges, and DESI DR1 gives the same values at the two edges it covers well ($z=1.45$ and 1.99). The measured CMB component stays near $11$--$18\e{3}$ in every bin (Figure~\ref{fig:surveys}c), and a constant $R$ fits ($\chi^2=3.1$ for 3 dof).
+
+\subsection{Why RACS-mid's dipole is so large}
+
+RACS-mid's dipole is the largest of all samples, $R=6.1$, and on exactly the sky NVSS covers, at almost the same frequency, its excess is $(15.6\pm3.5)\e{3}$ larger than NVSS's. A cosmological dipole cannot do that. A map of the flux ratio of the same sources in RACS-mid and NVSS first pointed to a flux-scale dipole. But the survey team's brightness-scaled catalogue removes that ratio dipole along the CMB direction ($-1.2\pm1.3\e{3}$) while keeping the count excess, so counts do not follow flux-ratio dipoles here.
+
+The resolution of RACS-mid's native images changes across the sky. Table~\ref{tab:racsmid} compares its catalogues with NVSS on the same sky. Merging components within $45''$, which undoes split sources, changes almost nothing. The catalogue made at a common $25''$ resolution agrees with NVSS (3-vector $p=0.57$), and on identical cells its excess is a fifth of the native one. In the native catalogue, counts also depend on local image noise ($t=+6.4$) and declination ($t=-3.9$), two quantities tied to depth and beam shape. RACS-mid's outsized dipole is therefore instrumental. The same pre-registered tests found that RACS-high agrees with NVSS along the CMB direction ($-3.4\pm4.5\e{3}$) and with motion alone ($R=0.4$).
+
+\begin{table}[t]
+\centering\small
+\caption{RACS-mid catalogues against NVSS: excess of the CMB component over NVSS's on the same sky, $|b|>30^\circ$. The $25''$ catalogue covers Dec\,$<+30^\circ$; the last two rows use identical cells (post hoc).}
+\label{tab:racsmid}
+\begin{tabular}{llc}
+\toprule
+RACS-mid catalogue & Sky & Excess minus NVSS's ($10^{-3}$) \\
+\midrule
+Native, brightness-scaled & full overlap & $+14.3\pm3.7$ \\
+Native, components merged within $45''$ & full overlap & $+13.6\pm3.7$ \\
+Common $25''$ resolution & its own footprint & $+4.3\pm3.1$ \\
+Native, brightness-scaled & cells shared with the $25''$ catalogue & $+21.5\pm4.3$ \\
+Common $25''$ resolution & cells shared with the native catalogue & $+4.2\pm3.1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{How much surveys of the same sky disagree}
+
+Table~\ref{tab:pairs} and Figure~\ref{fig:calib}a give the count-dipole differences of six survey pairs on the cells both cover. Four pairs differ as 3-vectors at $p<0.004$: NVSS and RACS-low, NVSS and RACS-high, RACS-low and RACS-high, and CatWISE and \textit{Gaia}~DR4. Most of each difference lies away from the CMB direction. The two pairs with LoTSS-DR2 are weak because of its small footprint. The profile likelihood gives $\sigma=13.9\e{3}$ per component for the radio surveys (84th percentile $22.2\e{3}$) and $8.1\e{3}$ for CatWISE and \textit{Gaia} (84th percentile $21.2\e{3}$, from a single pair). Independently, the flux ratio of the same sources in NVSS and RACS-low shows a significant 1.5\% flux-scale dipole ($\chi^2=66$ for 3 dof). A 1\% flux-scale dipole changes radio counts by about $1\e{2}$, so calibration errors of this size are expected.
+
+\begin{table}[t]
+\centering\small
+\caption{Count-dipole differences between surveys on identical cells, after removing the kinematic part. The CMB-direction column gives one component; the $\chi^2$ tests all three (3 dof).}
+\label{tab:pairs}
+\begin{tabular}{lrcc}
+\toprule
+Pair & Cells & Along CMB direction ($10^{-3}$) & $\chi^2$, $p$ \\
+\midrule
+NVSS $-$ RACS-low & 944 & $-8.9\pm4.7$ & 18.6, $3\e{4}$ \\
+NVSS $-$ RACS-high & 1094 & $+3.4\pm5.2$ & 19.2, $2.5\e{4}$ \\
+RACS-low $-$ RACS-high & 1123 & $+9.6\pm6.7$ & 17.4, $6\e{4}$ \\
+CatWISE $-$ \textit{Gaia}~DR4 clean & 1438 & $-1.7\pm4.0$ & 13.5, 0.0036 \\
+NVSS $-$ LoTSS-DR2 & 310 & $+15.3\pm20.5$ & 3.7, 0.30 \\
+RACS-high $-$ LoTSS-DR2 & 197 & $+7.2\pm31.1$ & 3.1, 0.37 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Joint fit}
+
+Without the instrumental terms $\mathbf{s}_i$, the primary set needs an excess: the additive dipole is $|\mathbf{r}|=(10.6\pm3.0)\e{3}$ and $\mathbf{r}=0$ has $p=0.002$ ($3.1\sigma$), and adding RACS-high raises this to $4.9\sigma$ (Table~\ref{tab:joint}). Those fits, however, assume that surveys agree on identical sky, which Table~\ref{tab:pairs} shows they do not. With the measured scatter included, as pre-registered, the additive dipole is $(10.9\pm10.8)\e{3}$ and $\mathbf{r}=0$ has $p=0.80$; a velocity excess $\Delta\mathbf{v}=0$ has $p=0.85$. The K-scaled speed is $998\pm725$\kms, $1.0\sigma$ above the $300\,(+111/-93)$\kms{} that \citet{ferreira2021} measure from aberration and Doppler couplings in the CMB itself. Adding RACS-high or dropping RACS-low changes none of this (Figure~\ref{fig:calib}b). The pre-registered verdict is that the combined counts show no excess over our motion.
+
+\begin{table}[t]
+\centering\small
+\caption{Joint fits of the survey dipoles (Eq.~\ref{eq:joint}). Errors are scaled by each survey's mock $\kappa$ and the Hartlap factor. The pre-registered model includes the measured instrumental scatter (84th-percentile width).}
+\label{tab:joint}
+\begin{tabular}{llccc}
+\toprule
+Surveys & Instrumental scatter & $|\mathbf{r}|$ ($10^{-3}$) & $\mathbf{r}=0$: $p$ ($\sigma$) & K-scaled speed (km\,s$^{-1}$) \\
+\midrule
+Primary five & not included & $10.6\pm3.0$ & 0.002 (3.1) & $874\pm152$ \\
+Primary five & included (pre-registered) & $10.9\pm10.8$ & 0.80 (0.3) & $998\pm725$ \\
+Five $+$ RACS-high & not included & $14.7\pm2.8$ & $1\e{6}$ (4.9) & $1088\pm146$ \\
+Five $+$ RACS-high & included & $9.8\pm10.5$ & 0.83 (0.2) & $921\pm703$ \\
+Five $-$ RACS-low & not included & $11.2\pm3.2$ & 0.0022 (3.1) & $879\pm156$ \\
+Five $-$ RACS-low & included & $11.0\pm11.9$ & 0.84 (0.2) & $943\pm767$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig2_calibration.pdf}
+\caption{(a) $\chi^2$ (3 dof) of the count-dipole difference between two surveys on the cells both cover; bars right of the dashed line disagree at $p<0.01$. (b) Additive dipole of the joint fit with mock-scaled errors only (grey) and with the measured survey-to-survey scatter (black), for the primary five surveys and two variants. Values are in Table~\ref{tab:joint}.}
+\label{fig:calib}
+\end{figure}
+
+\section{Discussion}
+
+\textbf{What the result means.} Before the instrumental scatter was measured, we compared four readings of the excess. A faster motion relative to the CMB than its dipole implies predicts that the CMB's own aberration speed matches the counts' K-scaled speed, about 900\kms{}; the aberration measurement disfavours this at $3.0\sigma$ if calibration errors are ignored. A moving matter frame, or an intrinsic dipole in the matter distribution, fitted equally well (their $\chi^2$ differed by less than 3 in every fit), and extra clustering was disfavoured as the main cause. Theory has no easy way to make either matter dipole \citep{domenech2022,martin2026}. Once surveys are allowed the instrumental dipoles they show on identical sky, no reading is needed. The same scatter also means that an intrinsic matter dipole of about $1\e{2}$ cannot be excluded.
+
+\textbf{Redshift dipole.} A dipole in redshifts measures our speed relative to the sources and would separate a moving matter frame from an intrinsic dipole. \citet{wu2026} find $358\,(+55/-48)$\kms{} from 856,831 DESI DR1 quasars, but $58^\circ$ from the CMB direction, and it does not separate the two readings. Our own estimate, which regresses each quasar's redshift on its direction with imaging-region, tiling and dust terms, gives $2674\pm748$\kms{} for 1,040,557 quasars at $0.8<z<3.5$. A redshift dipole that large is not a velocity: DESI's targeting and redshift success vary across its partial sky, and our terms do not remove them. The full DESI quasar sample is not yet public.
+
+\textbf{Relation to earlier work.} \citet{wagenveld2025} fitted a K-scaled kinematic part plus a common residual to NVSS, RACS-low and CatWISE, and found a residual of $(8.1\pm1.4)\e{3}$ towards $(l,b)\approx(236^\circ,17^\circ)$. Our four-survey additive dipole without RACS-mid lies $22^\circ$ from it, but once the measured scatter between surveys is included our fit needs no such residual. \citet{oayda2026} model RACS-mid's flux-scale drift and lower its dipole to $3.4\pm1.0$ times the kinematic value; in our test, the common-resolution catalogue removes its excess over NVSS. The only earlier \textit{Gaia}~DR4 count-dipole analysis we know of is an unrefereed preprint by \citet{elghamry2026}, which we have not been able to read in full.
+
+\textbf{Limitations.}
+\begin{itemize}
+\item The calibration widths rest on five radio pairs and one CatWISE--\textit{Gaia} pair. The profile likelihood treats the pairs as independent although they share surveys (NVSS is in three), and each pair's error is a jackknife on its difference map.
+\item The pre-registered fit uses the 84th-percentile widths, a cautious choice. A fit with the maximum-likelihood widths ($13.9$ and $8.1\e{3}$) has not been run.
+\item The surveys share sources: about half of the clean DR4 quasars are CatWISE AGN, and NVSS shares sources with the RACS catalogues. The joint jackknife includes these correlations, but the surveys are not independent.
+\item The single-survey \textit{Gaia} errors use $\kappa=1.70$ from earlier mocks, while the later mocks give 1.11; the difference has not been traced.
+\item The clean DR4 sample is defined through Quaia, so it inherits WISE's scanning pattern.
+\item Some steps were added after seeing results: the identical-cell RACS-mid control, the four-survey fits, the flux-ratio maps and the comparison with \citet{wu2026}.
+\end{itemize}
+
+\section{Conclusions}
+
+\begin{enumerate}
+\item The \textit{Gaia}~DR4 quasar dipole, measured blind, is $1.7\pm1.7$ times the motion-only value at $|b|>40^\circ$. DR4 alone cannot tell motion from a twofold excess.
+\item DR4's full quasar-candidate list contains 82,191 galaxy-like sources with a large dipole of their own, which must be removed for cosmology.
+\item Nearby structure does not explain the CatWISE excess, and explains only part of the radio excess.
+\item RACS-mid's outsized dipole comes from the varying resolution of its native catalogue.
+\item Surveys of identical sky disagree in count dipole by about $1.4\e{2}$ per component. With that scatter included, the joint fit shows no excess over our motion ($p=0.80$).
+\end{enumerate}
+
+\noindent The counts are consistent with an isotropic universe plus our motion. Testing a matter dipole below about $1\e{2}$ needs count dipoles of individual surveys controlled to a few $\times10^{-3}$, for example by finding why NVSS, RACS-low and RACS-high still disagree on identical cells.
+
+\section*{Data and code availability}
+\label{sec:data}
+
+All inputs are public: \textit{Gaia}~DR4 from the ESA archive, Quaia from Zenodo (record 10403370), the CatWISE, NVSS and RACS-low samples of \citet{secrest2021,secrest2022} from Zenodo (records 8303800 and 6784602), RACS-mid and RACS-high catalogues from CASDA and the data links of \citet{oayda2026}, LoTSS-DR2 from lofar-surveys.org, the SDSS DR16Q superset and DESI DR1. The code, every pre-registration with its git tag, and all results are at \url{https://github.com/Brukrish2006/Gaia-DR4-Quasar-Dipole}. The secret rotation used for blinding is not published.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\small
+
+\bibitem[{B\"ohme} et~al.(2025)]{bohme2025}
+B\"ohme L., et al., 2025, Phys.\ Rev.\ Lett., 135, 201001, \href{https://doi.org/10.1103/6z32-3zf4}{doi:10.1103/6z32-3zf4}
+
+\bibitem[{Condon} et~al.(1998)]{condon1998}
+Condon J.~J., et al., 1998, AJ, 115, 1693
+
+\bibitem[{da Silveira Ferreira} \& {Quartin}(2021)]{ferreira2021}
+da Silveira Ferreira P., Quartin M., 2021, first constraints on the intrinsic CMB dipole and our velocity with Doppler and aberration, \href{https://arxiv.org/abs/2011.08385}{arXiv:2011.08385}
+
+\bibitem[{de Bruijne} et~al.(2026)]{debruijne2026}
+de Bruijne J.~H.~J., et al., 2026, \textit{Gaia} Data Release 4: the \textit{Gaia} ESA archive, \href{https://arxiv.org/abs/2612.02808}{arXiv:2612.02808}
+
+\bibitem[{DESI Collaboration}(2026)]{desi2026}
+DESI Collaboration, 2026, Data Release 1 of the Dark Energy Spectroscopic Instrument, \href{https://arxiv.org/abs/2503.14745}{arXiv:2503.14745}
+
+\bibitem[{Dom\`enech} et~al.(2022)]{domenech2022}
+Dom\`enech G., Mohayaee R., Patil S.~P., Sarkar S., 2022, JCAP, 10, 019
+
+\bibitem[{Duchesne} et~al.(2023a)]{duchesne2023a}
+Duchesne S.~W., et al., 2023a, PASA, 40, e034
+
+\bibitem[{Duchesne} et~al.(2023b)]{duchesne2023b}
+Duchesne S.~W., et al., 2023b, PASA, \href{https://doi.org/10.1017/pasa.2023.60}{doi:10.1017/pasa.2023.60}
+
+\bibitem[{Duchesne} et~al.(2025)]{duchesne2025}
+Duchesne S.~W., et al., 2025, PASA, \href{https://doi.org/10.1017/pasa.2025.2}{doi:10.1017/pasa.2025.2}
+
+\bibitem[{Elghamry}(2026)]{elghamry2026}
+Elghamry F., 2026, Zenodo preprint (not refereed), \href{https://doi.org/10.5281/zenodo.25332290}{doi:10.5281/zenodo.25332290}
+
+\bibitem[{Ellis} \& {Baldwin}(1984)]{ellis1984}
+Ellis G.~F.~R., Baldwin J.~E., 1984, MNRAS, 206, 377
+
+\bibitem[{Hale} et~al.(2021)]{hale2021}
+Hale C.~L., et al., 2021, PASA, 38, e058
+
+\bibitem[{Hartlap} et~al.(2007)]{hartlap2007}
+Hartlap J., Simon P., Schneider P., 2007, A\&A, 464, 399
+
+\bibitem[{Lyke} et~al.(2020)]{lyke2020}
+Lyke B.~W., et al., 2020, ApJS, 250, 8
+
+\bibitem[{Marocco} et~al.(2021)]{marocco2021}
+Marocco F., et al., 2021, ApJS, 253, 8
+
+\bibitem[{Mart\'in} et~al.(2026)]{martin2026}
+Mart\'in A., Skordis C., Bartlett D.~J., Desmond H., Ferreira P.~G., Yasin T., 2026, Phys.\ Rev.\ D, 114, 023526
+
+\bibitem[{Mittal}, {Oayda} \& {Lewis}(2024)]{mittal2024}
+Mittal V., Oayda O.~T., Lewis G.~F., 2024, MNRAS, 527, 8497
+
+\bibitem[{Oayda} et~al.(2026)]{oayda2026}
+Oayda O.~T., Land-Strykowski M., Duchesne S.~W., Lenc E., Murphy T., Lewis G.~F., 2026, Cracking into RACS I, \href{https://arxiv.org/abs/2610.35207}{arXiv:2610.35207}
+
+\bibitem[{Planck Collaboration}(2020)]{planck2020}
+Planck Collaboration, 2020, A\&A, 641, A1
+
+\bibitem[{Secrest} et~al.(2021)]{secrest2021}
+Secrest N.~J., et al., 2021, ApJL, 908, L51
+
+\bibitem[{Secrest} et~al.(2022)]{secrest2022}
+Secrest N.~J., et al., 2022, ApJL, 937, L31
+
+\bibitem[{Secrest} et~al.(2025)]{secrest2025}
+Secrest N., von Hausegger S., Rameez M., Mohayaee R., Sarkar S., 2025, Rev.\ Mod.\ Phys., \href{https://doi.org/10.1103/9ygx-z2yq}{doi:10.1103/9ygx-z2yq}
+
+\bibitem[{Shimwell} et~al.(2022)]{shimwell2022}
+Shimwell T.~W., et al., 2022, A\&A, 659, A1
+
+\bibitem[{Storey-Fisher} et~al.(2024)]{storeyfisher2024}
+Storey-Fisher K., et al., 2024, ApJ, 964, 69
+
+\bibitem[{von Hausegger} \& {Dalang}(2024)]{vonhausegger2024}
+von Hausegger S., Dalang C., 2024, redshift tomography of the kinematic matter dipole, \href{https://arxiv.org/abs/2412.13162}{arXiv:2412.13162}
+
+\bibitem[{Wagenveld} et~al.(2025)]{wagenveld2025}
+Wagenveld J.~D., von Hausegger S., Kl\"ockner H.-R., Schwarz D.~J., 2025, A\&A, 697, A112
+
+\bibitem[{Wu} \& {Xia}(2026)]{wu2026}
+Wu Y.-W., Xia J.-Q., 2026, Phys.\ Rev.\ D, \href{https://doi.org/10.1103/kgvk-d4dw}{doi:10.1103/kgvk-d4dw}
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,8 @@
+numpy
+scipy
+pandas
+healpy
+astropy
+matplotlib
+requests
+scikit-learn

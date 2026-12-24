@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this code or its results, please cite it as below."
+title: "The cosmic dipole with Gaia DR4 quasars: a blinded Ellis-Baldwin test across optical, infrared and radio surveys"
+authors:
+  - family-names: Adhikary
+    given-names: Harsha
+    affiliation: "Indian Institute of Science, Bengaluru"
+date-released: 2026-12-24
+version: "1.0"
+license: MIT
+repository-code: "https://github.com/Brukrish2006/Gaia-DR4-Quasar-Dipole"
