@@ -1,6 +1,6 @@
 # The cosmic dipole with Gaia DR4 quasars (an Ellis–Baldwin test)
 
-Our motion through the universe should make distant sources slightly more common in the direction we travel. Several surveys find that this number-count dipole is two to four times larger than our motion predicts, which would be a problem for the standard cosmological model. This repository holds the code, pre-registrations, results and research note of a student project that tested the claim with *Gaia* Data Release 4 (December 2026), alongside CatWISE, NVSS, RACS and LoTSS.
+Our motion through the universe should make distant sources slightly more common in the direction we travel. Several surveys find that this number-count dipole is two to four times larger than our motion predicts, which would be a problem for the standard cosmological model. This repository holds the code, pre-registrations, results and report of a student project that tested the claim with *Gaia* Data Release 4 (December 2026), alongside CatWISE, NVSS, RACS and LoTSS.
 
 **Report:** [`report/dipole_report.pdf`](report/dipole_report.pdf) (8 pages, with methods, figures, tables and references; not peer reviewed).
 
