@@ -22,20 +22,20 @@ The analysis followed the stages of a 10-week plan, labelled `week1` to `week12`
 
 The repository starts on 23 December with week 1 already run. The original plan (hypotheses H1–H5, gates G1–G3) was written on 21 December but never committed, so it carries no timestamp here.
 
-| Folder | What it does | Pre-registration | Tag (IST) |
+| Folder | What it does | Pre-registration | Tag, commit and time (IST, 23 Dec 2026) |
 | --- | --- | --- | --- |
 | `week1/` | Downloads Quaia and the DR4 quasar candidates; quick-look dipole, direction blinded | – | – |
-| `week2/` | Cleaning templates, Poisson dipole fit, rigidity and absorption tests on fake skies | `PREREG_week2_cleaning.md` (+ 2 amendments) | `prereg-week2`, `-amend1`, `-amend2` (23 Dec 09:56–10:31) |
-| `week3/` | Dipole in subsets by DR4 selection channel | `PREREG_week3_channels.md` | `prereg-week3` (10:48) |
-| `week4/` | Clean sample, contamination study, clustered mocks, gates | `PREREG_week4_clean_sample.md` | `prereg-week4` (11:03) |
-| `week5/` | Error calibration (gate G2), purity (G3), local-structure test | `PREREG_week5.md` | `prereg-week5` (11:42) |
-| `week6/` | Unblinding | rules fixed in week 4 | `unblind` (12:31) |
-| `week7/` | Error battery, redshift slices, CatWISE leakage, cross-survey readings | `PREREG_week7.md` | `prereg-week7` (12:51) |
-| `week8/` | RACS-low replication, one-pipeline cross-survey fit, summary figure | `PREREG_week8.md` | `prereg-week8` (13:47) |
-| `week9/` | Radio positional test, LoTSS-DR2 and RACS-mid1, joint multi-Poisson fit | `PREREG_week9.md` | `prereg-week9` (21:35) |
-| `week10/` | RACS-mid1 checks, redshift response at bin edges (SDSS), cause hunt, post hoc checks | `PREREG_week10.md` | `prereg-week10` (22:19) |
-| `week11/` | RACS-high and scaled RACS-mid, flux-ratio and colour calibration bounds, DESI DR1 redshift dipole, calibration-marginalised fit | `PREREG_week11.md` | `prereg-week11` (23:25) |
-| `week12/` | Mock errors for every survey, RACS-mid resolution test, calibration scatter from identical sky, final joint fit | `PREREG_week12.md` | `prereg-week12` (23:54) |
+| `week2/` | Cleaning templates, Poisson dipole fit, rigidity and absorption tests on fake skies | `PREREG_week2_cleaning.md` (+ 2 amendments) | `prereg-week2` a713300 09:56; `-amend1` 1b92da7 10:01; `-amend2` 3940c0d 10:31 |
+| `week3/` | Dipole in subsets by DR4 selection channel | `PREREG_week3_channels.md` | `prereg-week3` 6f2b2e7 10:48 |
+| `week4/` | Clean sample, contamination study, clustered mocks, gates | `PREREG_week4_clean_sample.md` | `prereg-week4` db64ed1 11:03 |
+| `week5/` | Error calibration (gate G2), purity (G3), local-structure test | `PREREG_week5.md` | `prereg-week5` 34e9d26 11:42 |
+| `week6/` | Unblinding | rules fixed in week 4 | `unblind` 7538dda 12:31 |
+| `week7/` | Error battery, redshift slices, CatWISE leakage, cross-survey readings | `PREREG_week7.md` | `prereg-week7` e0402fa 12:51 |
+| `week8/` | RACS-low replication, one-pipeline cross-survey fit, summary figure | `PREREG_week8.md` | `prereg-week8` fa59c63 13:47 |
+| `week9/` | Radio positional test, LoTSS-DR2 and RACS-mid1, joint multi-Poisson fit | `PREREG_week9.md` | `prereg-week9` 171406b 21:35 |
+| `week10/` | RACS-mid1 checks, redshift response at bin edges (SDSS), cause hunt, post hoc checks | `PREREG_week10.md` | `prereg-week10` 28c8c00 22:19 |
+| `week11/` | RACS-high and scaled RACS-mid, flux-ratio and colour calibration bounds, DESI DR1 redshift dipole, calibration-marginalised fit | `PREREG_week11.md` | `prereg-week11` ffee041 23:25 |
+| `week12/` | Mock errors for every survey, RACS-mid resolution test, calibration scatter from identical sky, final joint fit | `PREREG_week12.md` | `prereg-week12` 98ca79e 23:54 |
 | `report/` | Report (PDF and LaTeX source), `make_figures.py`, figures | | |
 
 Each stage's results are in `results_week*.md` (readable) and `results_week*.json` (numbers); weeks 10–12 also have a `results_week*_summary.md`.
